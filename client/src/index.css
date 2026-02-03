@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glow-intensity: 0.8;
+  --border-glow: rgba(255, 107, 53, 0.6);
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-glow) transparent;
+  }
+  
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background: var(--border-glow);
+    border-radius: 4px;
+  }
+  
+  body {
+    background-color: #0a0a0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(at 20% 80%, rgba(255, 107, 53, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(0, 212, 255, 0.1) 0px, transparent 50%),
+      radial-gradient(at 40% 40%, rgba(247, 147, 30, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(rgba(255, 107, 53, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 107, 53, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(42, 42, 62, 0.5);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 0 40px rgba(255, 107, 53, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+  }
+  
+  .glass-card:hover::before {
+    left: 100%;
+  }
+  
+  .neon-text {
+    font-family: 'Bebas Neue', cursive;
+    text-shadow: 
+      0 0 10px var(--border-glow),
+      0 0 20px var(--border-glow),
+      0 0 30px var(--border-glow);
+  }
+  
+  .cyber-button {
+    position: relative;
+    padding: 12px 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+      0 4px 15px rgba(255, 107, 53, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  
+  .cyber-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 6px 25px rgba(255, 107, 53, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  
+  .cyber-button:active {
+    transform: translateY(0);
+  }
+  
+  .tech-border {
+    position: relative;
+    border: 1px solid var(--border-glow);
+  }
+  
+  .tech-border::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(45deg, var(--accent-primary), var(--accent-tertiary), var(--accent-primary));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+    filter: blur(8px);
+  }
+  
+  .tech-border:hover::before {
+    opacity: 0.7;
+  }
+  
+  .floating-label {
+    position: absolute;
+    top: -12px;
+    left: 16px;
+    padding: 4px 8px;
+    background-color: #0a0a0f;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #00d4ff;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .data-field {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: rgba(10, 10, 15, 0.5);
+    border: 1px solid rgba(42, 42, 62, 0.5);
+    color: #e0e0e0;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  
+  .data-field:focus {
+    border-color: #ff6b35;
+    outline: none;
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+    background: rgba(26, 26, 46, 0.8);
+  }
+  
+  .status-badge {
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
+  }
+  
+  .status-available {
+    background: linear-gradient(to right, #10b981, #10b981);
+    color: white;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+  }
+  
+  .status-sold {
+    background: linear-gradient(to right, #ef4444, #ec4899);
+    color: white;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  }
+  
+  .condition-tag {
+    padding: 4px 8px;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    border: 1px solid currentColor;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .condition-tag::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .condition-tag:hover::after {
+    left: 100%;
+  }
+  
+  .condition-new {
+    color: #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  }
+  
+  .condition-like-new {
+    color: #00d4ff;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  }
+  
+  .condition-used {
+    color: #f7931e;
+    box-shadow: 0 0 10px rgba(247, 147, 30, 0.3);
+  }
+  
+  .price-display {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  
+  .price-free {
+    color: #00ffff;
+    text-shadow: 
+      0 0 10px rgba(0, 255, 255, 0.8),
+      0 0 20px rgba(0, 255, 255, 0.6),
+      0 0 30px rgba(0, 255, 255, 0.4);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .price-paid {
+    color: #ff6b35;
+    text-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
+  }
+  
+  .contact-info {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #a0a0a0;
+    letter-spacing: 0.05em;
+  }
+}
